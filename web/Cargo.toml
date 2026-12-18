@@ -2,13 +2,19 @@
 name = "par-fractal-web"
 version = "0.11.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 description = "WASM entry point for Par Fractal (trunk cdylib)"
 license = "MIT"
 publish = false
 
 [lib]
 crate-type = ["cdylib"]
+
+# Trunk's rust pipeline names this package's features
+# (web/index.html: data-cargo-features="web"); pass the root lib's web
+# feature through to it.
+[features]
+web = ["par-fractal/web"]
 
 [dependencies]
 par-fractal = { path = "..", default-features = false, features = ["web"] }
