@@ -18,7 +18,7 @@ Get up and running with Par Fractal in minutes and start exploring beautiful mat
 ## Prerequisites
 
 **Required:**
-- Rust 1.99+ (Edition 2024)
+- Rust 1.100+ (Edition 2024)
 - Modern GPU with driver support for Vulkan, Metal, or DirectX 12
 
 **Platform-Specific:**
@@ -54,7 +54,7 @@ cargo install par-fractal
 par-fractal
 ```
 
-Requires Rust 1.99+ (Edition 2024) and Cargo. Install from [rustup.rs](https://rustup.rs/).
+Requires Rust 1.100+ (Edition 2024) and Cargo. Install from [rustup.rs](https://rustup.rs/).
 
 ### Option 2: Build from Source
 

@@ -7,10 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-> DOC-002 decision (2026-10-21): the 0.9.0 and 0.10.0 sections below are NOT
-> tagged or published — remote tags and crates.io end at v0.8.3. They are kept
-> as dated staging sections and will be retagged at release time. Do not link
-> compare-URLs for them until the tags exist.
+## [0.11.0] - 2026-12-18
+
+> Everything since the last published release, 0.8.3 (2026-07-07), ships in
+> this release. The 0.9.0 and 0.10.0 headings inside this section are staging
+> groups from the DOC-002 plan (2026-10-21): those versions were never tagged
+> or published, so their work ships as part of 0.11.0.
+
+### Changed
+- **The release pipeline no longer swallows a failed crates.io publish, and a
+  re-release of a version crates.io already holds is decided by content, not
+  by version alone.** `cargo publish` ran with `|| echo "Version may already
+  exist on crates.io, continuing..."` and `continue-on-error`, so a rejected
+  publish (token, network, index) left the release green with nothing on
+  crates.io; the standalone publish workflow decided existence with
+  `cargo search | grep` and skipped the publish on the version alone, so a
+  tree that had moved on without a version bump read as already published
+  (crates.io sat at 0.8.3 while the tree was at 0.11.0). Both workflows now
+  run `scripts/publish_crate.py`: it packages the crate, asks crates.io about
+  the exact version (`GET /api/v1/crates/<name>/<version>`), compares every
+  file with the published tarball, and fails on a mismatch (STALE), a yanked
+  version (YANKED), a rejected publish other than an exact "already
+  published" whose crates.io copy is byte-identical, or an unreachable
+  crates.io — an unknown registry state never publishes.
+- **Dependencies: egui/egui-wgpu/egui-winit 0.37.0 → 0.38.1, rfd 0.17.2 →
+  0.18.0, rust-version 1.99 → 1.100, and a 157-entry lockfile refresh across
+  compatible ranges (wgpu 30.0.2, clap 4.6, open 5.4.5, console_log 1.1.0,
+  serde 1.0.230, the wasm-bindgen suite 0.2.130/0.4.80/0.3.107).** wgpu 31
+  stays out: egui-wgpu 0.38.1 (the newest release) still requires wgpu ^30.0,
+  so no manifest bump satisfies both. GitHub Action refs audited — all
+  already current.
 
 ### Added
 - **Live Julia-under-cursor preview while browsing the Mandelbrot set** — the
@@ -122,7 +148,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   agent-operability hook the per-type framing distances above were measured
   with, and what a future re-measure would use.
 
-## 0.10.0 (UNRELEASED — not yet tagged or published)
+## 0.10.0 (staging group — its work ships in 0.11.0)
 
 ### Added
 - **`--switch-after <FractalType> <secs>` CLI flag** — switches the fractal type
@@ -301,7 +327,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   paths do — preserved as-is (behavior-neutral) and flagged in the release
   checklist.
 
-## 0.9.0 (UNRELEASED — not yet tagged or published)
+## 0.9.0 (staging group — its work ships in 0.11.0)
 
 Full remediation of the 2026-07-16 audit (81 issues across security, architecture, code quality, and documentation). See `git log` for per-commit detail.
 
