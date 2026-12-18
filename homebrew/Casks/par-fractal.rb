@@ -2,8 +2,8 @@ cask "par-fractal" do
 arch arm: "aarch64", intel: "x86_64"
 
 version "0.11.0"
-sha256 arm:   "2cec7a00208bc8a683d09e84a0a48193e67d24b034deda66b7f97454014115e3",
-       intel: "60b9cb7b129c23f4a28a361fb541afb1d5ba596307d7b59ef20a4e17463c5741"
+sha256 arm:   "959fcf26574acafe232e9984ceb4fe326da900e6ddb353c5d1bfae057fdddea5",
+       intel: "0d9474345424725f453cc73d40d769de0200505d8178a5c3aad5b129a300cc9d"
 
 url "https://github.com/paulrobello/par-fractal/releases/download/v#{version}/par-fractal-macos-#{arch}.zip"
 name "par-fractal"
