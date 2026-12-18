@@ -175,6 +175,13 @@ jobs:
           echo "version=$CARGO_VERSION" >> $GITHUB_OUTPUT
           echo "Cargo.toml version: $CARGO_VERSION"
 
+      - name: Check the version against crates.io
+        id: check_version
+        # exists=false: the version is new. exists=true: crates.io holds it and this
+        # tree packages to the same files. Fails when the package differs (the tree
+        # needs a version bump) or when crates.io cannot answer.
+        run: python3 scripts/publish_crate.py
+
       - name: Run tests
         run: cargo test --verbose
 
@@ -182,13 +189,15 @@ jobs:
         run: cargo publish --dry-run
 
       - name: Publish to crates.io
-        run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }} || echo "Version may already exist on crates.io, continuing..."
-        continue-on-error: true
+        if: steps.check_version.outputs.exists == 'false'
+        # Fails on every publish error except an exact "already published" whose
+        # crates.io copy is identical to this tree.
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: python3 scripts/publish_crate.py --publish
 
       - name: Discord notification
-        if: success()
+        if: success() && steps.check_version.outputs.exists == 'false'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         # master as of 2026-07-16
