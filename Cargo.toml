@@ -2,7 +2,7 @@
 name = "par-fractal"
 version = "0.11.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 authors = ["Paul Robello <probello@gmail.com>"]
 description = "Cross-platform GPU-accelerated fractal renderer with 2D and 3D support"
 readme = "README.md"
@@ -80,7 +80,7 @@ required-features = ["native"]
 clap = { version = "4.5", features = ["derive"], optional = true }
 clap_complete = { version = "4.5", optional = true }
 # Core graphics
-wgpu = "30.0.1"  # egui-wgpu 0.37 pairs with wgpu 30
+wgpu = "30.0.1"  # egui-wgpu 0.38 pairs with wgpu 30 (no wgpu-31 egui-wgpu yet)
 winit = "0.30.13"
 
 # Math
@@ -90,9 +90,11 @@ winit = "0.30.13"
 glam = { version = "0.34.1", features = ["encase-013"] }
 
 # UI
-egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
-egui-wgpu = "0.37.0"
-egui-winit = { version = "0.37.0", default-features = false, features = ["links"] }
+# egui-wgpu 0.38 pairs with wgpu 30 (0.38.1 still requires ^30.0; wgpu 31 has
+# no matching egui-wgpu release yet)
+egui = { version = "0.38.1", default-features = false, features = ["default_fonts"] }
+egui-wgpu = "0.38.1"
+egui-winit = { version = "0.38.1", default-features = false, features = ["links"] }
 
 # Utilities
 bytemuck = { version = "1.25.0", features = ["derive"] }
@@ -111,7 +113,7 @@ web-time = "1.1.0"  # Cross-platform time for native and WASM
 # Native-only dependencies (optional, enabled by "native" feature)
 pollster = { version = "1.0.1", optional = true }
 directories = { version = "6.0.0", optional = true }
-rfd = { version = "0.17.2", optional = true }
+rfd = { version = "0.18.0", optional = true }
 open = { version = "5.3.6", optional = true }
 crossbeam-channel = { version = "0.5.16", optional = true }
 chrono = { version = "0.4.45", optional = true }
