@@ -100,8 +100,8 @@ jobs:
           cp target/${{ matrix.target }}/release/${{ matrix.artifact_name }} par-fractal.app/Contents/MacOS/par-fractal
           chmod +x par-fractal.app/Contents/MacOS/par-fractal
 
-          # Copy icon
-          cp icons/par-fractal.icns par-fractal.app/Contents/Resources/
+          # Copy icon (the icns lives beside the other web icons since ARC-024)
+          cp web/icons/par-fractal.icns par-fractal.app/Contents/Resources/
 
           # Create Info.plist
           cat <<EOF > par-fractal.app/Contents/Info.plist
